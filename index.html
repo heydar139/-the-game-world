@@ -1,84 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d1e">
-<title>THE GAME WORLD — دنیای بازی‌ها</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090e1d"><title>THE GAME WORLD — Pro Arena</title>
 <style>
-:root{--bg:#080c1b;--panel:#141d37;--panel2:#1c2949;--line:#34456f;--text:#f5f7ff;--muted:#aab6d5;--cyan:#35e0d0;--purple:#9878ff;--pink:#ff6eaa;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#26346d 0,transparent 36%),radial-gradient(ellipse at 90% 20%,#421c58 0,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:28px 14px 12px}h1{font-size:clamp(29px,7vw,52px);margin:0;text-shadow:0 0 24px #9878ff}header p{color:var(--muted);margin:10px 0 18px}.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.pill{background:#182443;border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:14px}
-main{max-width:1120px;margin:auto;padding:12px 14px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.muted{color:var(--muted)}button,input,select{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#765cff,#398cff);color:white;font-weight:bold;cursor:pointer;box-shadow:0 5px 16px #0003;transition:.15s}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#2b395c}.danger{background:#a63c67}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}.game{background:linear-gradient(145deg,#1b2849,#111a31);border:1px solid var(--line);border-radius:18px;padding:17px;text-align:center;min-height:150px;cursor:pointer;transition:.2s}.game:active{transform:scale(.98)}.game:hover{border-color:var(--cyan);transform:translateY(-3px)}.emoji{font-size:38px}.game h3{margin:8px 0}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-#stage{display:none;background:linear-gradient(145deg,#172341,#10182d);border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:12px;min-height:330px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#gameTitle{margin:5px 0;font-size:22px}.center{text-align:center}.big{font-size:clamp(25px,6vw,38px);font-weight:bold;margin:18px 0}.feedback{min-height:30px;text-align:center;color:var(--cyan);font-weight:bold;margin:14px 0}.gamebox{max-width:620px;margin:18px auto;text-align:center}.gamebox input{width:min(100%,280px);padding:12px;background:#080f22;color:white;border:1px solid #50618b;border-radius:10px;margin:6px}.rowbtn{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px}.board{display:grid;gap:7px;justify-content:center;margin:18px auto}.ttt{grid-template-columns:repeat(3,min(25vw,82px))}.ttt button{height:min(25vw,82px);font-size:34px;background:#2a3a61;padding:0}.memory{grid-template-columns:repeat(4,min(19vw,75px))}.memory button{height:min(19vw,75px);font-size:26px;padding:0;background:#2a3a61}.canvas{display:block;max-width:100%;height:auto;margin:12px auto;background:#070d1b;border:2px solid #52658f;border-radius:10px;touch-action:none}.keypad{display:grid;grid-template-columns:repeat(3,58px);gap:7px;justify-content:center}.keypad button{padding:12px}.tilegrid{display:grid;grid-template-columns:repeat(4,min(19vw,76px));gap:7px;justify-content:center;margin:15px auto}.tile{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:clamp(17px,4vw,25px);font-weight:bold;background:#29395e}.tile.empty{background:#10182c}.tile.filled{background:linear-gradient(145deg,#7c5cff,#398cff)}footer{text-align:center;color:#8290b5;padding:24px;font-size:12px}
-@media(max-width:520px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{padding:13px 8px;min-height:140px}.game h3{font-size:15px}.game p{font-size:12px}#stage{padding:12px}.pill{font-size:12px;padding:8px 10px}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#090e1d;color:#f4f7ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{text-align:center;padding:22px 12px 14px;background:linear-gradient(120deg,#141e42,#25154a,#0e3440)}
+h1{margin:0;font-size:clamp(28px,7vw,46px);letter-spacing:1px;background:linear-gradient(90deg,#42e8ff,#b99aff,#ff7a9e);color:transparent;background-clip:text}
+header p{color:#c4cce7;margin:7px auto 0;max-width:650px}
+main{max-width:1000px;margin:auto;padding:14px}.hero{border:1px solid #ffffff20;border-radius:18px;padding:14px;background:#141c35;margin-bottom:14px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#1a2546,#12192e);border:1px solid #ffffff20;border-radius:18px;padding:16px;cursor:pointer;min-height:170px;transition:.2s}
+.card:active{transform:scale(.98)}.card .ico{font-size:42px}.card h2{margin:8px 0 5px}.card p{color:#b8c4e2;margin:0 0 10px;font-size:14px}
+button{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(110deg,#7555f5,#298fe9);color:white;font-weight:750;font-size:15px;cursor:pointer}
+button.secondary{background:#283553;border:1px solid #ffffff20}
+#play{display:none;background:#121a31;border:1px solid #ffffff22;border-radius:18px;padding:12px;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.top h2{margin:5px 0}
+canvas{display:block;width:100%;max-width:760px;height:auto;margin:12px auto;border-radius:12px;border:1px solid #ffffff25;background:#07101b;touch-action:none}
+.hud{text-align:center;color:#d8e4ff;min-height:28px;font-weight:650}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto}
+.pad{display:grid;grid-template-columns:repeat(3,54px);gap:5px;justify-content:center;margin:10px auto}.pad button{padding:12px 0}
+small,.muted{color:#aebbd9}.note{font-size:12px;color:#aebbd9;text-align:center;margin:14px 0}
+@media(min-width:700px){.mobileOnly{display:none}}
+</style></head>
 <body>
-<header>
-<h1>🌍 THE GAME WORLD</h1>
-<p>یک دنیا بازی؛ هوش، سرعت، تمرکز و رقابت!</p>
-<div class="stats">
-<span class="pill">⭐ امتیاز کل: <b id="score">0</b></span>
-<span class="pill">🎮 بازی‌ها: <b id="played">0</b></span>
-<span class="pill">🏆 رکورد: <b id="best">0</b></span>
-</div>
-</header>
+<header><h1>THE GAME WORLD</h1><p>PRO ARENA • فوتبال، نبرد و مسابقه • نسخه قابل‌بازی برای موبایل و کامپیوتر</p></header>
 <main>
-<div class="topbar"><span class="muted">یک بازی انتخاب کن و رکوردت را بساز!</span><button class="secondary" onclick="home()">⌂ همه بازی‌ها</button></div>
-<section id="games" class="games"></section>
-<section id="stage">
-<div class="toolbar"><h2 id="gameTitle"></h2><button class="secondary" onclick="home()">✕ خروج</button></div>
-<div id="gameArea"></div><div id="feedback" class="feedback"></div>
-</section>
+<div class="hero"><b>🏆 به میدان حرفه‌ای خوش آمدی</b><p class="muted">سه بازی اکشن و ورزشی با رقیب‌های کنترل‌شده توسط هوش مصنوعی، امتیاز و مراحل. برای بهترین تجربه، گوشی را افقی کن.</p></div>
+<div class="games" id="menu">
+<div class="card" onclick="launch('football')"><div class="ico">⚽</div><h2>فوتبال قهرمانی</h2><p>مسابقه آرکید ۵ در برابر ۵، هم‌تیمی‌های هوشمند، پاس، شوت و دروازه‌بان.</p><button>ورود به زمین</button></div>
+<div class="card" onclick="launch('war')"><div class="ico">🎯</div><h2>عملیات خط مقدم</h2><p>شوتر از بالا با موج‌های دشمن، نشانه‌گیری، جان، مهمات و دشمنانی که تعقیبت می‌کنند.</p><button>شروع عملیات</button></div>
+<div class="card" onclick="launch('racing')"><div class="ico">🏎️</div><h2>مسابقه نیترو</h2><p>مسیر بی‌پایان، حریفان هوشمند، نیترو، برخورد و افزایش سرعت مرحله‌به‌مرحله.</p><button>روشن کردن موتور</button></div>
+</div>
+<section id="play"><div class="top"><h2 id="title">بازی</h2><button class="secondary" onclick="back()">بازگشت به انتخاب بازی‌ها</button></div><div id="hud" class="hud"></div><canvas id="cv" width="760" height="440"></canvas><div id="actions" class="controls"></div><div class="mobileOnly muted" style="text-align:center;font-size:12px">کنترل لمسی پایین صفحه • در کامپیوتر از کلیدهای جهت‌دار و Space استفاده کن.</div></section>
+<p class="note">این‌ها بازی‌های مستقل مرورگری با گرافیک دوبعدی هستند؛ بازسازی رسمی یا هم‌سطح گرافیکی FIFA و Call of Duty نیستند. بازی آنلاین چندنفره و جدول جهانی به سرور و حساب کاربری نیاز دارند.</p>
 </main>
-<footer>THE GAME WORLD · نسخه پیشرفته · امتیازها روی همین دستگاه ذخیره می‌شوند.</footer>
 <script>
-const catalog=[
-['⭕','دوز باهوش','هوش مصنوعی با استراتژی minimax؛ شکست‌دادنش آسان نیست.'],
-['🧠','حافظه حرفه‌ای','سطح‌های مختلف و جفت‌کردن کارت‌ها.'],
-['🐍','مار لمسی','با دکمه‌ها یا صفحه‌کلید حرکت کن؛ رکورد بزن.'],
-['✊','سنگ کاغذ قیچی','با حریف رایانه‌ای رقابت کن.'],
-['🔢','کارآگاه عدد','عدد مخفی را با راهنمایی هوشمند پیدا کن.'],
-['⚡','واکنش برق‌آسا','سرعت واکنشت را به میلی‌ثانیه بسنج.'],
-['🧮','آزمایشگاه ریاضی','۱۰ سؤال با سختی افزایشی.'],
-['🔤','کارگاه کلمات','کلمه‌های به‌هم‌ریخته را کشف کن.'],
-['🎯','شکار هدف','در ۱۵ ثانیه بیشترین هدف را بزن.'],
-['🏓','پینگ‌پنگ','با رایانه بازی کن؛ حریف توپ را دنبال می‌کند.'],
-['🔟','۲۰۴۸','کاشی‌ها را ترکیب کن و به ۲۰۴۸ برس.'],
-['🧠','دانش عمومی','به پرسش‌های متنوع جواب بده و امتیاز بگیر.']
-];
-let score=+(localStorage.gw_score||0),played=+(localStorage.gw_played||0),best=+(localStorage.gw_best||0),clean=null;
-const $=s=>document.querySelector(s);
-function stats(){$('#score').textContent=score;$('#played').textContent=played;$('#best').textContent=best}
-function award(n){n=Math.max(0,Math.floor(n));score+=n;best=Math.max(best,score);played++;localStorage.gw_score=score;localStorage.gw_best=best;localStorage.gw_played=played;stats();say('+'+n+' امتیاز!')}
-function say(t){$('#feedback').textContent=t}
-function render(){stats();$('#games').innerHTML=catalog.map((g,i)=>`<article class="game" onclick="openGame(${i})"><div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p></article>`).join('')}
-function home(){if(clean){clean();clean=null}$('#stage').style.display='none';$('#games').style.display='grid';$('#gameArea').innerHTML='';say('')}
-function openGame(i){if(clean){clean();clean=null}$('#games').style.display='none';$('#stage').style.display='block';$('#gameTitle').textContent=catalog[i][1];$('#gameArea').innerHTML='';say('');[tic,memory,snake,rps,guess,reaction,math,word,clicker,pong,game2048,quiz][i]()}
-function area(s){$('#gameArea').innerHTML=`<div class="gamebox">${s}</div>`}
-function tic(){
- let b=Array(9).fill(''),over=false,turn='X';area('<p>تو X هستی؛ رایانه O است. رایانه بهترین حرکت ممکن را انتخاب می‌کند.</p><div class="board ttt" id="tb"></div><p class="muted" id="turn">نوبت توست</p><button class="secondary" onclick="openGame(0)">شروع دوباره</button>');
- const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- function result(p){return wins.some(w=>w.every(k=>b[k]===p))}
- function minimax(state,isMax,depth){if(wins.some(w=>w.every(k=>state[k]==='O')))return 10-depth;if(wins.some(w=>w.every(k=>state[k]==='X')))return depth-10;if(state.every(Boolean))return 0;let vals=[];state.forEach((v,i)=>{if(!v){state[i]=isMax?'O':'X';vals.push(minimax(state,!isMax,depth+1));state[i]=''}});return isMax?Math.max(...vals):Math.min(...vals)}
- function draw(){$('#tb').innerHTML=b.map((v,i)=>`<button ${v||over?'disabled':''} onclick="ttMove(${i})">${v}</button>`).join('')}
- function finish(msg,pts=0){over=true;say(msg);if(pts)award(pts);draw()}
- window.ttMove=i=>{if(over||b[i])return;b[i]='X';if(result('X'))return finish('باورنکردنی! رایانه را شکست دادی! 🎉',40);if(b.every(Boolean))return finish('مساوی شد؛ رایانه را به دام انداختی!',15);let bestVal=-Infinity,move=-1;b.forEach((v,j)=>{if(!v){b[j]='O';let val=minimax(b,false,0);b[j]='';if(val>bestVal){bestVal=val;move=j}}});b[move]='O';if(result('O'))finish('رایانه این دور را برد. دوباره تلاش کن!');else if(b.every(Boolean))finish('مساوی شد!',15);else say('نوبت توست؛ با دقت فکر کن.');draw()};
- draw();clean=()=>delete window.ttMove;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),hud=document.getElementById('hud'),actions=document.getElementById('actions');
+let mode='',raf=0,keys={},state={},last=0;
+const W=760,H=440;
+function launch(m){stop();mode=m;document.getElementById('menu').style.display='none';document.getElementById('play').style.display='block';document.getElementById('title').textContent={football:'⚽ فوتبال قهرمانی',war:'🎯 عملیات خط مقدم',racing:'🏎️ مسابقه نیترو'}[m];actions.innerHTML='';if(m==='football')initFootball();if(m==='war')initWar();if(m==='racing')initRace();last=0;raf=requestAnimationFrame(loop)}
+function back(){stop();document.getElementById('play').style.display='none';document.getElementById('menu').style.display='grid'}
+function stop(){cancelAnimationFrame(raf);keys={};mode=''}
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function bindPad(){actions.innerHTML='<div class="pad"><span></span><button data-k="arrowup">▲</button><span></span><button data-k="arrowleft">◀</button><button data-k="space">●</button><button data-k="arrowright">▶</button><span></span><button data-k="arrowdown">▼</button><span></span></div>';actions.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=true};b.onpointerup=b.onpointerleave=()=>keys[k]=false})}
+function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function text(t,x,y,size=16,color='white',align='center'){ctx.fillStyle=color;ctx.font=`bold ${size}px system-ui`;ctx.textAlign=align;ctx.fillText(t,x,y)}
+function initFootball(){
+ state={time:90,score:[0,0],players:[],ball:{x:380,y:220,vx:0,vy:0},cool:0,over:false};
+ for(let i=0;i<5;i++){state.players.push({x:120+(i%2)*75,y:90+i*62,team:0,role:i===0?'you':'mate'});state.players.push({x:640-(i%2)*75,y:90+i*62,team:1,role:'ai'})}
+ bindPad();actions.innerHTML+='<button id="pass">پاس</button><button id="shoot">شوت ⚽</button>';
+ document.getElementById('pass').onpointerdown=()=>footballKick(.65);document.getElementById('shoot').onpointerdown=()=>footballKick(1.4);
 }
-function memory(){let level=1,deck=[],opened=[],matched=0,lock=false;area('<p>همه جفت‌ها را پیدا کن. هر مرحله سخت‌تر می‌شود.</p><div class="rowbtn"><button onclick="memStart()">شروع مرحله</button></div><p id="ml">مرحله ۱</p><div class="board memory" id="mb"></div>');window.memStart=()=>{deck=['🍎','🚀','🐱','🌈','⚽','🍕','🎸','⭐','🐼','🌻','🎲','🦋'].slice(0,Math.min(6+level,12));deck=[...deck,...deck].sort(()=>Math.random()-.5);opened=[];matched=0;lock=false;$('#ml').textContent='مرحله '+level+' · '+deck.length+' جفت';$('#mb').innerHTML=deck.map((v,i)=>`<button onclick="memFlip(${i})" id="mc${i}">❔</button>`).join('')};window.memFlip=i=>{if(lock||opened.includes(i)||$('#mc'+i).dataset.done)return;$('#mc'+i).textContent=deck[i];opened.push(i);if(opened.length===2){lock=true;setTimeout(()=>{let[x,y]=opened;if(deck[x]===deck[y]){$('#mc'+x).dataset.done=1;$('#mc'+y).dataset.done=1;$('#mc'+x).disabled=true;$('#mc'+y).disabled=true;matched++;if(matched===deck.length/2){award(20+level*5);level++;say('مرحله کامل شد! مرحله بعد آماده است.');}}else{$('#mc'+x).textContent='❔';$('#mc'+y).textContent='❔'}opened=[];lock=false},650)}};clean=()=>{delete window.memStart;delete window.memFlip}}
-function snake(){area('<p>با فلش‌ها یا دکمه‌های لمسی حرکت کن و غذا بخور.</p><canvas class="canvas" id="sc" width="300" height="300"></canvas><div class="keypad"><span></span><button onclick="sd(0,-1)">↑</button><span></span><button onclick="sd(-1,0)">←</button><button onclick="sd(0,1)">↓</button><button onclick="sd(1,0)">→</button></div><p id="sn">امتیاز: ۰</p><button class="secondary" onclick="openGame(2)">شروع دوباره</button>');let c=$('#sc'),ctx=c.getContext('2d'),s=[{x:7,y:7}],d={x:1,y:0},food={x:3,y:4},n=0,t,dead=false;window.sd=(x,y)=>{if(x!==-d.x||y!==-d.y)d={x,y}};function key(e){let m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();sd(...m)}}window.addEventListener('keydown',key);function tick(){if(dead)return;let h={x:s[0].x+d.x,y:s[0].y+d.y};if(h.x<0||h.y<0||h.x>=15||h.y>=15||s.some(p=>p.x===h.x&&p.y===h.y)){dead=true;clearInterval(t);say('بازی تمام شد؛ امتیاز این دور: '+n);if(n)award(n*3);return}s.unshift(h);if(h.x===food.x&&h.y===food.y){n++;do{food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}while(s.some(p=>p.x===food.x&&p.y===food.y))}else s.pop();ctx.fillStyle='#070d1b';ctx.fillRect(0,0,300,300);ctx.fillStyle='#35e0d0';s.forEach(p=>ctx.fillRect(p.x*20+1,p.y*20+1,18,18));ctx.fillStyle='#ff6eaa';ctx.fillRect(food.x*20+1,food.y*20+1,18,18);$('#sn').textContent='امتیاز: '+n}t=setInterval(tick,135);clean=()=>{clearInterval(t);window.removeEventListener('keydown',key);delete window.sd}}
-function rps(){area('<p>انتخاب کن؛ سه برد امتیاز جایزه دارد!</p><div class="rowbtn"><button onclick="rp(0)">✊ سنگ</button><button onclick="rp(1)">✋ کاغذ</button><button onclick="rp(2)">✌️ قیچی</button></div><div class="big" id="rr">🤔</div><p id="rpss">برد: ۰ · باخت: ۰</p>');let w=0,l=0;window.rp=x=>{let y=Math.floor(Math.random()*3),names=['سنگ','کاغذ','قیچی'],z=(x-y+3)%3,msg=z===0?'مساوی':z===1?'تو بردی!':'رایانه برد';if(z===1)w++;if(z===2)l++;$('#rr').textContent=`تو: ${names[x]} | رایانه: ${names[y]} — ${msg}`;$('#rpss').textContent=`برد: ${w} · باخت: ${l}`;say(msg);if(z===1)award(10)};clean=()=>delete window.rp}
-function guess(){let num=1+Math.floor(Math.random()*100),lo=1,hi=100,tries=0;area('<p>عدد مخفی بین ۱ تا ۱۰۰ است. هر بار بازه دقیق‌تر می‌شود.</p><input id="gi" type="number" min="1" max="100" placeholder="حدس تو"><button onclick="tryG()">بررسی حدس</button><div class="big" id="gh">؟</div><p id="range">بازه: ۱ تا ۱۰۰</p><button class="secondary" onclick="openGame(4)">عدد جدید</button>');window.tryG=()=>{let v=+$('#gi').value;if(!Number.isInteger(v)||v<lo||v>hi)return say(`یک عدد بین ${lo} و ${hi} وارد کن.`);tries++;if(v===num){$('#gh').textContent='درست پیدا کردی! 🎉';say('تعداد تلاش: '+tries);award(Math.max(5,35-tries*3))}else{if(v<num)lo=v+1;else hi=v-1;$('#gh').textContent=v<num?'بزرگ‌تره ⬆️':'کوچک‌تره ⬇️';$('#range').textContent=`بازه‌ی جدید: ${lo} تا ${hi}`;say('راهنمایی به‌روزرسانی شد.')}};clean=()=>delete window.tryG}
-function reaction(){area('<p>شروع را بزن؛ وقتی سبز شد سریع روی دکمه بزن. قبل از سبز شدن کلیک نکنی!</p><button id="rb" onclick="react()">شروع</button><div class="big" id="rt">آماده‌ای؟</div>');let ready=false,start=0,timer,waiting=false;window.react=()=>{if(ready){let ms=Math.round(performance.now()-start);ready=false;$('#rb').textContent='دوباره';$('#rt').textContent=ms+' میلی‌ثانیه';say(ms<250?'فوق‌العاده سریع!':ms<400?'واکنش خوب!':'تمرین کن تا سریع‌تر شوی.');award(ms<250?30:ms<400?20:10);return}if(waiting){clearTimeout(timer);waiting=false;$('#rt').textContent='زود کلیک کردی!';say('این بار صبر کن تا سبز شود.');$('#rb').textContent='تلاش دوباره';return}waiting=true;$('#rb').textContent='منتظر بمان...';$('#rt').textContent='⏳';timer=setTimeout(()=>{waiting=false;ready=true;start=performance.now();$('#rb').textContent='الان کلیک کن!';$('#rb').style.background='linear-gradient(110deg,#119b69,#35e0d0)';$('#rt').textContent='🟢'},1200+Math.random()*2500)};clean=()=>{clearTimeout(timer);delete window.react}}
-function math(){let q=0,correct=0,round=0,ans=0;area('<p>۱۰ سؤال؛ هر مرحله کمی دشوارتر می‌شود.</p><div class="big" id="mq"></div><input id="mi" type="number" placeholder="جواب"><button onclick="ma()">ثبت جواب</button><p id="mp">سؤال ۱ از ۱۰ · درست: ۰</p>');function next(){round++;let max=10+round*4,x=2+Math.floor(Math.random()*max),y=2+Math.floor(Math.random()*max),op=round>5&&Math.random()>.5?'×':'+';ans=op==='×'?x*y:x+y;$('#mq').textContent=`${x} ${op} ${y} = ؟`;$('#mp').textContent=`سؤال ${round} از ۱۰ · درست: ${correct}`}window.ma=()=>{if(round>10)return;let v=Number($('#mi').value);if($('#mi').value==='')return say('جواب را وارد کن.');if(v===ans){correct++;say('آفرین، درست بود!')}else say('جواب درست: '+ans);$('#mi').value='';if(round===10){$('#mq').textContent='پایان!';$('#mp').textContent=`نتیجه: ${correct} از ۱۰`;award(correct*5);delete window.ma}else next()};next();clean=()=>delete window.ma}
-function word(){let words=['کتاب','باران','ستاره','مدرسه','دوستی','کامپیوتر','دریا','آسمان','پرنده','بنفشه','شکلات','ماجراجویی'],w=words[Math.floor(Math.random()*words.length)],scr;do{scr=w.split('').sort(()=>Math.random()-.5).join('')}while(scr===w&&w.length>1);area('<p>حروف به‌هم‌ریخته را به کلمه درست تبدیل کن.</p><div class="big" id="ws"></div><input id="wi" placeholder="کلمه درست"><button onclick="wc()">بررسی</button><button class="secondary" onclick="openGame(7)">کلمه جدید</button>');$('#ws').textContent=scr;window.wc=()=>{if($('#wi').value.trim()===w){say('درست گفتی! 🎉');award(w.length*3);$('#ws').textContent='آفرین!'}else say('هنوز درست نیست؛ دوباره تلاش کن.')};clean=()=>delete window.wc}
-function clicker(){area('<p>۱۵ ثانیه فرصت داری؛ هدف‌ها را سریع بزن!</p><button id="cb" onclick="cl()">شروع</button><div class="big" id="cc">۰</div><p id="ct">۱۵ ثانیه</p>');let active=false,count=0,left=15,t;window.cl=()=>{if(!active){active=true;count=0;left=15;$('#cb').textContent='بزن!';$('#cc').textContent='۰';t=setInterval(()=>{left--;$('#ct').textContent=left+' ثانیه';if(left<=0){clearInterval(t);active=false;$('#cb').textContent='دوباره';say('تعداد کلیک: '+count);award(count)}},1000)}else{count++;$('#cc').textContent=count}};clean=()=>{clearInterval(t);delete window.cl}}
-function pong(){area('<p>دسته پایین را با لمس یا موس حرکت بده. رایانه هم توپ را دنبال می‌کند!</p><canvas class="canvas" id="pc" width="340" height="250"></canvas><button onclick="startP()">شروع / دوباره</button>');let c=$('#pc'),ctx=c.getContext('2d'),x=170,y=100,dx=2.5,dy=2.6,p=135,ai=135,pts=0,run=false,id;function draw(){ctx.fillStyle='#070d1b';ctx.fillRect(0,0,340,250);ctx.fillStyle='#35e0d0';ctx.fillRect(p,230,70,9);ctx.fillStyle='#ff6eaa';ctx.fillRect(ai,12,70,9);ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();ctx.font='14px Arial';ctx.fillText('امتیاز: '+pts,10,25)}function frame(){if(!run)return;x+=dx;y+=dy;if(x<7||x>333)dx*=-1;if(y<22){dy=Math.abs(dy);pts++;say('امتیاز: '+pts)}if(y>218&&x>p&&x<p+70)dy=-Math.abs(dy);if(y<22&&x>ai&&x<ai+70)dy=Math.abs(dy);ai+=(x-35-ai)*.045;ai=Math.max(0,Math.min(270,ai));if(y>258){run=false;say('پایان بازی؛ امتیاز: '+pts);award(pts*3)}draw();if(run)id=requestAnimationFrame(frame)}function move(e){let r=c.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX;p=Math.max(0,Math.min(270,(cx-r.left)*340/r.width-35));draw()}c.addEventListener('mousemove',move);c.addEventListener('touchmove',move,{passive:true});window.startP=()=>{cancelAnimationFrame(id);x=170;y=100;dx=2.5;dy=2.6;pts=0;run=true;frame()};draw();clean=()=>{run=false;cancelAnimationFrame(id);c.removeEventListener('mousemove',move);c.removeEventListener('touchmove',move);delete window.startP}}
-function game2048(){let b=Array(16).fill(0),pts=0;function add(){let e=b.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)b[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}function draw(){ $('#g2048').innerHTML=b.map(v=>`<div class="tile ${v?'filled':'empty'}">${v||''}</div>`).join('');$('#gscore').textContent=pts}function move(dir){let old=b.join(',');for(let line=0;line<4;line++){let ids=Array.from({length:4},(_,k)=>dir==='left'?line*4+k:dir==='right'?line*4+3-k:dir==='up'?k*4+line:(3-k)*4+line);let a=ids.map(i=>b[i]).filter(Boolean),out=[];for(let j=0;j<a.length;j++){if(a[j]===a[j+1]){out.push(a[j]*2);pts+=a[j]*2;j++}else out.push(a[j])}while(out.length<4)out.push(0);ids.forEach((id,k)=>b[id]=out[k])}if(old!==b.join(',')){add();draw();if(b.includes(2048)){say('به ۲۰۴۸ رسیدی!');award(100)}else if(!canMove())say('حرکت دیگری باقی نمانده؛ دوباره شروع کن.')}}function canMove(){if(b.includes(0))return true;for(let r=0;r<4;r++)for(let c=0;c<4;c++){let i=r*4+c;if(c<3&&b[i]===b[i+1]||r<3&&b[i]===b[i+4])return true}return false}area('<p>با فلش‌ها یا دکمه‌ها کاشی‌های برابر را ترکیب کن.</p><p>امتیاز: <b id="gscore">۰</b></p><div class="tilegrid" id="g2048"></div><div class="rowbtn"><button onclick="m2048(\'up\')">↑</button></div><div class="rowbtn"><button onclick="m2048(\'left\')">←</button><button onclick="m2048(\'down\')">↓</button><button onclick="m2048(\'right\')">→</button></div><button class="secondary" onclick="openGame(10)">شروع دوباره</button>');add();add();draw();window.m2048=move;function key(e){let d={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(d){e.preventDefault();move(d)}}window.addEventListener('keydown',key);clean=()=>{window.removeEventListener('keydown',key);delete window.m2048}}
-function quiz(){let qs=[['بزرگ‌ترین سیاره منظومه شمسی کدام است؟',['مریخ','مشتری','زمین'],1],['کدام حیوان سریع‌تر می‌دود؟',['یوزپلنگ','فیل','خرس'],0],['حاصل ۱۲ × ۱۲ چیست؟',['۱۲۴','۱۴۴','۱۳۲'],1],['اقیانوس بزرگ جهان کدام است؟',['اطلس','هند','آرام'],2],['کدام سیاره به سیاره سرخ معروف است؟',['زهره','مریخ','زحل'],1],['واحد اندازه‌گیری جریان برق چیست؟',['آمپر','متر','لیتر'],0],['کدام پرنده نمی‌تواند پرواز کند؟',['عقاب','شترمرغ','کبوتر'],1],['عدد اول بعد از ۷ چیست؟',['۸','۹','۱۱'],2],['کدام گاز برای تنفس انسان ضروری است؟',['اکسیژن','هلیوم','نیتروژن'],0],['کدام قاره بزرگ‌تر است؟',['اروپا','آسیا','استرالیا'],1]];let i=0,pts=0;function show(){let q=qs[i];area(`<p>سؤال ${i+1} از ${qs.length}</p><h3>${q[0]}</h3><div class="rowbtn">${q[1].map((v,j)=>`<button onclick="qans(${j})">${v}</button>`).join('')}</div><p>پاسخ درست: ${pts}</p>`)}window.qans=j=>{if(j===qs[i][2]){pts++;say('درست است!')}else say('اشکالی ندارد؛ ادامه بده.');i++;if(i===qs.length){area(`<div class="big">پایان آزمون!</div><p>نتیجه: ${pts} از ۱۰</p><button onclick="openGame(11)">دوباره بازی کن</button>`);award(pts*8);delete window.qans}else show()};show();clean=()=>delete window.qans}
-render();
-</script>
-</body>
-</html>
+function footballKick(power){if(mode!=='football'||state.over)return;let p=state.players[0],b=state.ball,dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<75){b.vx=(dx/(d||1))*6*power;b.vy=(dy/(d||1))*6*power}}
+function updateFootball(dt){
+ let s=state,b=s.ball,you=s.players[0],speed=190*dt;
+ if(keys.arrowleft||keys.a)you.x-=speed;if(keys.arrowright||keys.d)you.x+=speed;if(keys.arrowup||keys.w)you.y-=speed;if(keys.arrowdown||keys.s)you.y+=speed;
+ you.x=Math.max(35,Math.min(725,you.x));you.y=Math.max(35,Math.min(405,you.y));
+ if(keys.space){footballKick(1.5);keys.space=false}
+ for(let p of s.players.slice(1)){let target=p.team===0?b:{x:you.x,y:you.y};let dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1;let sp=(p.team===0?85:105)*dt;if(d>18){p.x+=dx/d*sp;p.y+=dy/d*sp}}
+ b.x+=b.vx;b.y+=b.vy;b.vx*=.985;b.vy*=.985;if(b.y<15||b.y>425)b.vy*=-.8;
+ if(b.x<15||b.x>745){if(b.y>155&&b.y<285){s.score[b.x<15?1:0]++;b.x=380;b.y=220;b.vx=b.vy=0}else b.vx*=-.8}
+ for(let p of s.players){let d=Math.hypot(b.x-p.x,b.y-p.y);if(d<20&&Math.hypot(b.vx,b.vy)<2){let dx=b.x-p.x,dy=b.y-p.y,l=Math.hypot(dx,dy)||1;b.vx=dx/l*2.8+(p.team===0?1:-1);b.vy=dy/l*2.8}}
+ s.time-=dt;if(s.time<=0){s.time=0;s.over=true}
+}
+function drawFootball(){let s=state;rect(0,0,W,H,'#167447');for(let x=0;x<W;x+=38)if((x/38|0)%2===0)rect(x,0,38,H,'#1a7e4c');ctx.strokeStyle='#d8ffe8';ctx.lineWidth=3;ctx.strokeRect(18,18,724,404);ctx.beginPath();ctx.moveTo(380,18);ctx.lineTo(380,422);ctx.stroke();ctx.beginPath();ctx.arc(380,220,65,0,7);ctx.stroke();ctx.strokeRect(18,145,85,150);ctx.strokeRect(657,145,85,150);
+ rect(0,170,18,100,'#d8ffe8');rect(742,170,18,100,'#d8ffe8');
+ for(let p of s.players){circle(p.x,p.y,13,p.team===0?'#43c5ff':'#ff647c');if(p.role==='you'){circle(p.x,p.y,17,'#ffffff');circle(p.x,p.y,12,'#43c5ff')}text(p.role==='you'?'★':'',p.x,p.y+5,13)}
+ circle(s.ball.x,s.ball.y,8,'#fff');text(`تو ${s.score[0]} - ${s.score[1]} رقیب`,380,25,18);hud.textContent=`زمان: ${Math.ceil(s.time)} ثانیه | حرکت با جهت‌ها • نزدیک توپ شو و پاس یا شوت بزن`;if(s.over){text('پایان مسابقه',380,205,38);text(`نتیجه ${s.score[0]} - ${s.score[1]}`,380,250,24)}}
+function initWar(){state={x:380,y:220,hp:100,ammo:30,kills:0,wave:1,enemies:[],bullets:[],spawn:0,over:false,fire:0};bindPad();actions.innerHTML+='<button id="fire">شلیک 🔥</button><button id="reload">تعبیه مهمات</button>';document.getElementById('fire').onpointerdown=()=>keys.fire=true;document.getElementById('fire').onpointerup=()=>keys.fire=false;document.getElementById('reload').onclick=()=>{state.ammo=30}}
+function updateWar(dt){let s=state,sp=220*dt;if(keys.arrowleft||keys.a)s.x-=sp;if(keys.arrowright||keys.d)s.x+=sp;if(keys.arrowup||keys.w)s.y-=sp;if(keys.arrowdown||keys.s)s.y+=sp;s.x=Math.max(15,Math.min(745,s.x));s.y=Math.max(15,Math.min(425,s.y));
+ s.spawn-=dt;if(s.spawn<=0){s.enemies.push({x:Math.random()<.5?0:760,y:30+Math.random()*380,hp:2,spd:45+s.wave*5});s.spawn=Math.max(.45,1.6-s.wave*.08)}
+ s.fire-=dt;if((keys.fire||keys.space)&&s.fire<=0&&s.ammo>0){let e=s.enemies.sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0];if(e){let dx=e.x-s.x,dy=e.y-s.y,d=Math.hypot(dx,dy)||1;s.bullets.push({x:s.x,y:s.y,vx:dx/d*430,vy:dy/d*430})}s.ammo--;s.fire=.17}
+ for(let e of s.enemies){let dx=s.x-e.x,dy=s.y-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*e.spd*dt;e.y+=dy/d*e.spd*dt;if(d<18){s.hp-=22*dt}}
+ for(let b of s.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;for(let e of s.enemies)if(e.hp>0&&Math.hypot(e.x-b.x,e.y-b.y)<17){e.hp--;b.dead=true;if(e.hp<=0)s.kills++}}
+ s.bullets=s.bullets.filter(b=>!b.dead&&b.x>0&&b.x<W&&b.y>0&&b.y<H);s.enemies=s.enemies.filter(e=>e.hp>0);s.wave=1+Math.floor(s.kills/8);if(s.hp<=0)s.over=true}
+function drawWar(){let s=state;rect(0,0,W,H,'#202b35');for(let i=0;i<18;i++){ctx.strokeStyle='#2d3c47';ctx.beginPath();ctx.moveTo(i*48,0);ctx.lineTo(i*48,H);ctx.stroke()}for(let i=0;i<11;i++){ctx.strokeStyle='#2d3c47';ctx.beginPath();ctx.moveTo(0,i*44);ctx.lineTo(W,i*44);ctx.stroke()}
+ for(let e of s.enemies){circle(e.x,e.y,14,'#fa5369');circle(e.x-4,e.y-3,3,'#fff')}for(let b of s.bullets)circle(b.x,b.y,4,'#ffe66d');circle(s.x,s.y,15,'#4bd4ff');circle(s.x,s.y,5,'#fff');ctx.strokeStyle='#9ee9ff';ctx.beginPath();ctx.arc(s.x,s.y,27,0,7);ctx.stroke();hud.textContent=`جان ${Math.max(0,Math.ceil(s.hp))}٪ | مهمات ${s.ammo} | حذف دشمن ${s.kills} | موج ${s.wave}`;if(s.over){rect(150,155,460,130,'#07101beF');text('عملیات پایان یافت',380,205,34);text(`دشمن‌های حذف‌شده: ${s.kills}`,380,245,20)}}
+function initRace(){state={lane:1,dist:0,speed:230, nitro:100,score:0,obstacles:[],spawn:0,over:false,boost:false};bindPad();actions.innerHTML+='<button id="nitro">نیترو 🚀</button>';document.getElementById('nitro').onpointerdown=()=>state.boost=true;document.getElementById('nitro').onpointerup=()=>state.boost=false}
+function updateRace(dt){let s=state;if(keys.arrowleft||keys.a){s.lane=Math.max(0,s.lane-1);keys.arrowleft=keys.a=false}if(keys.arrowright||keys.d){s.lane=Math.min(2,s.lane+1);keys.arrowright=keys.d=false}if(s.boost&&s.nitro>0){s.speed=390;s.nitro=Math.max(0,s.nitro-35*dt)}else{s.speed=230;s.nitro=Math.min(100,s.nitro+12*dt)}
+ s.dist+=s.speed*dt;s.score=Math.floor(s.dist/10);s.spawn-=dt;if(s.spawn<=0){s.obstacles.push({lane:Math.floor(Math.random()*3),y:-50,kind:Math.random()<.25?'🏎️':'🚧'});s.spawn=Math.max(.45,1.2-s.dist/12000)}
+ for(let o of s.obstacles){o.y+=s.speed*dt;if(o.y>330&&o.y<410&&o.lane===s.lane&&!o.hit){o.hit=true;s.over=true}}
+ s.obstacles=s.obstacles.filter(o=>o.y<H+40)}
+function drawRace(){let s=state;rect(0,0,W,H,'#17613d');rect(120,0,520,H,'#303743');for(let x of [290,470]){ctx.strokeStyle='#d5dbe5';ctx.setLineDash([26,22]);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}ctx.setLineDash([]);for(let o of s.obstacles)text(o.kind,210+170*o.lane,o.y,34);text('🏎️',210+170*s.lane,365,46);hud.textContent=`مسافت ${s.score} متر | سرعت ${Math.round(s.speed)} | نیترو ${Math.round(s.nitro)}٪`;if(s.over){rect(150,155,460,130,'#07101beF');text('تصادف کردی!',380,205,36);text(`مسافت: ${s.score} متر`,380,245,22)}}
+function loop(ts){if(!mode)return;let dt=Math.min(.035,(ts-(last||ts))/1000);last=ts;if(mode==='football'){if(!state.over)updateFootball(dt);drawFootball()}if(mode==='war'){if(!state.over)updateWar(dt);drawWar()}if(mode==='racing'){if(!state.over)updateRace(dt);drawRace()}raf=requestAnimationFrame(loop)}
+</script></body></html>
