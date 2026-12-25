@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heydar139.github.io/-the-game-world/sitemap.xml
