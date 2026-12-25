@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b22">
+<title>THE GAME WORLD — 3D UNIVERSE</title>
+<style>
+:root{--bg:#0b0818;--panel:#17112b;--panel2:#21183a;--ink:#f7f2ff;--muted:#b9aed0;--purple:#a879ff;--cyan:#62e8e0;--gold:#ffd36b;--red:#ff6b85}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#34205d 0,#110c22 48%,#080611 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
+body{padding:16px}.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font-weight:900;letter-spacing:1px;font-size:clamp(22px,5vw,36px);text-shadow:0 0 18px #9a6cff}.brand span{color:var(--cyan)}
+.pill{border:1px solid #6f5599;background:#211638;padding:8px 13px;border-radius:999px;color:#e5d8ff;font-size:12px}
+.hero{padding:22px;border:1px solid #59427e;border-radius:24px;background:linear-gradient(130deg,#24183d,#151027 65%,#102b38);box-shadow:0 15px 50px #0008;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#a879ff22;filter:blur(35px);left:-60px;top:-100px}
+h1{font-size:clamp(23px,5vw,38px);margin:0 0 8px}.sub{color:var(--muted);line-height:1.9;margin:0;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}
+.card{border:1px solid #493766;background:linear-gradient(150deg,#241a3b,#130f24);border-radius:19px;padding:15px;min-height:155px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px #0005}
+.card .emoji{font-size:34px}.card h2{font-size:17px;margin:0}.card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0;flex:1}
+button{font:inherit;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,#9c69ff,#6c52d9);color:white;font-weight:bold;cursor:pointer;box-shadow:0 5px 16px #6844c455}
+button:active{transform:scale(.98)}button.secondary{background:#302448;border:1px solid #5b477c;box-shadow:none}button:disabled{opacity:.45}
+.game{display:none;margin-top:16px;border:1px solid #59427e;border-radius:22px;background:#120e20;padding:14px;box-shadow:0 15px 45px #0008}
+.game.active{display:block}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.gamehead h2{margin:0;font-size:20px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#241a39;border:1px solid #493766;padding:7px 10px;border-radius:10px;font-size:12px;color:#e7dcff}
+canvas{display:block;width:100%;max-width:850px;margin:auto;border-radius:15px;background:#080b13;border:1px solid #4d3a6a;touch-action:none}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:12px auto 2px;max-width:850px}
+.controls button{min-width:55px;touch-action:manipulation}.hint{font-size:12px;color:var(--muted);text-align:center;line-height:1.8;margin:10px auto 2px}
+.footer{text-align:center;color:#8f83a9;font-size:11px;padding:18px}
+@media(max-width:720px){body{padding:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:165px;padding:12px}.hero{padding:17px}.game{padding:9px}}
+@media(max-width:360px){.cards{grid-template-columns:1fr}.card{min-height:130px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand">THE GAME <span>WORLD</span></div><div class="pill">نسخه مستقل • 3D UNIVERSE</div></header>
+ <section class="hero">
+  <h1>به جهان سه‌بعدی بازی خوش آمدی! 🌌</h1>
+  <p class="sub">چهار ماجراجویی در یک فایل مستقل: فوتبال، نبرد، کاوش و فرماندهی. بازی‌ها همین‌جا در مرورگر اجرا می‌شوند و برای موبایل کنترل لمسی دارند.</p>
+ </section>
+ <section class="hero" style="margin-top:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div><strong>🪙 کیف پول جهان بازی</strong><div class="sub" style="font-size:13px">سکه‌ها را با بازی‌کردن به دست بیاور و برای آیتم‌های تزئینی خرج کن.</div></div>
+  <div style="display:flex;align-items:center;gap:10px"><span class="pill" id="wallet">۰ سکه</span><button onclick="openShop()">🛍️ فروشگاه</button></div>
+ </section>
+ <section class="game" id="shop">
+  <div class="gamehead"><h2>🛍️ فروشگاه جهان بازی</h2><div class="stats"><span class="stat" id="shopWallet">۰ سکه</span><button class="secondary" onclick="closeShop()">بازگشت</button></div></div>
+  <p class="sub" style="margin-bottom:12px">تمام خریدها فقط با سکه‌های بازی انجام می‌شوند. آیتم‌ها فعلاً تزئینی‌اند و با پول واقعی خریدی انجام نمی‌شود.</p>
+  <div class="cards" id="shopItems"></div>
+  <p class="hint" id="shopMessage">با بازی‌کردن سکه جمع کن!</p>
+ </section>
+ <section class="cards" id="menu">
+  <article class="card"><div class="emoji">⚽</div><h2>فوتبال: ضربه پنالتی</h2><p>جهت و قدرت ضربه را انتخاب کن و از دروازه‌بان عبور بده!</p><button onclick="startGame('football')">شروع مسابقه</button></article>
+  <article class="card"><div class="emoji">🎯</div><h2>نبرد: میدان تمرین</h2><p>در میدان سه‌بعدی‌نما حرکت کن، هدف‌ها را پیدا کن و امتیاز بگیر.</p><button onclick="startGame('battle')">ورود به میدان</button></article>
+  <article class="card"><div class="emoji">🗺️</div><h2>ماجراجویی: دخمه اسرارآمیز</h2><p>راهروها را کشف کن، کلید را پیدا کن و به خروجی برس.</p><button onclick="startGame('adventure')">شروع کاوش</button></article>
+  <article class="card"><div class="emoji">🏰</div><h2>استراتژی: فرماندهی قلمرو</h2><p>سرباز بساز، منابع جمع کن و پایگاه دشمن را فتح کن.</p><button onclick="startGame('strategy')">شروع فرماندهی</button></article>
+ </section>
+ <section class="game" id="game">
+  <div class="gamehead"><h2 id="gameTitle">بازی</h2><div class="stats"><span class="stat" id="score">امتیاز: ۰</span><span class="stat" id="info">آماده‌ای؟</span><button class="secondary" onclick="backMenu()">بازگشت به جهان</button></div></div>
+  <canvas id="screen" width="900" height="520"></canvas>
+  <div class="controls" id="controls"></div>
+  <p class="hint" id="hint"></p>
+ </section>
+ <div class="footer">THE GAME WORLD • هر چهار بازی در همین فایل هستند • پیشرفت این نسخه در همین دستگاه نگهداری می‌شود.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), canvas=$('screen'),ctx=canvas.getContext('2d');
+let mode='',score=0,raf=0,keys={},state={},last=0;
+let coins=Number(localStorage.getItem('tgw_universe_coins')||0);
+let owned=JSON.parse(localStorage.getItem('tgw_universe_owned')||'[]');
+const shopCatalog=[
+ {id:'ball',icon:'⚽',name:'توپ افسانه‌ای',price:30,desc:'پوسته ویژه برای قهرمانان فوتبال'},
+ {id:'kit',icon:'👕',name:'لباس قهرمانی',price:45,desc:'لباس ویژه برای ماجراجویان'},
+ {id:'badge',icon:'🎖️',name:'نشان فرمانده',price:55,desc:'نشان افتخار فرمانده قلمرو'},
+ {id:'crystal',icon:'💎',name:'کریستال اسرارآمیز',price:70,desc:'یادگاری کمیاب از دخمه اسرارآمیز'}
+];
+function saveWallet(){localStorage.setItem('tgw_universe_coins',String(coins));localStorage.setItem('tgw_universe_owned',JSON.stringify(owned));updateWallet();}
+function addCoins(n){coins+=n;saveWallet();}
+function updateWallet(){if($('wallet'))$('wallet').textContent=fa(coins)+' سکه';if($('shopWallet'))$('shopWallet').textContent=fa(coins)+' سکه';}
+function openShop(){cancelAnimationFrame(raf);$('game').classList.remove('active');$('menu').style.display='none';$('shop').classList.add('active');renderShop();}
+function closeShop(){$('shop').classList.remove('active');$('menu').style.display='grid';}
+function renderShop(){updateWallet();$('shopItems').innerHTML='';shopCatalog.forEach(item=>{let bought=owned.includes(item.id);let card=document.createElement('article');card.className='card';let icon=document.createElement('div');icon.className='emoji';icon.textContent=item.icon;let title=document.createElement('h2');title.textContent=item.name;let desc=document.createElement('p');desc.textContent=item.desc+' • '+fa(item.price)+' سکه';let btn=document.createElement('button');btn.textContent=bought?'خریداری شده':('خرید • '+fa(item.price)+' سکه');btn.disabled=bought||coins<item.price;btn.onclick=()=>{if(coins<item.price)return;coins-=item.price;owned.push(item.id);saveWallet();renderShop();$('shopMessage').textContent='خرید با موفقیت انجام شد! آیتم در مجموعه تو ذخیره شد.';};card.append(icon,title,desc,btn);$('shopItems').appendChild(card);});}
+updateWallet();
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function setScore(n){score=n;$('score').textContent='امتیاز: '+fa(n)}
+function startGame(m){
+ cancelAnimationFrame(raf);mode=m;score=0;setScore(0);$('game').classList.add('active');$('menu').style.display='none';
+ $('controls').innerHTML='';keys={};last=0;
+ if(m==='football'){ $('gameTitle').textContent='⚽ ضربات پنالتی';$('info').textContent='گل‌ها: ۰';$('hint').textContent='یکی از جهت‌ها را انتخاب کن؛ قدرت ضربه را با نوار تنظیم کن و «شوت» را بزن.';state={goals:0,shots:0,power:65,keeper:0,ball:null};footballDraw();footballControls();}
+ if(m==='battle'){ $('gameTitle').textContent='🎯 میدان تمرین';$('info').textContent='هدف‌ها: ۰';$('hint').textContent='با دکمه‌ها حرکت کن؛ «شلیک» هدف‌های قرمز را از بین می‌برد. روی رایانه از WASD و فاصله استفاده کن.';state={x:0,y:0,targets:[],shots:0};for(let i=0;i<6;i++)state.targets.push({x:Math.random()*760+70,y:Math.random()*330+70,r:20,alive:true});battleControls();loop();}
+ if(m==='adventure'){ $('gameTitle').textContent='🗺️ دخمه اسرارآمیز';$('info').textContent='کلید را پیدا کن';$('hint').textContent='با دکمه‌های جهت‌دار در راهروها حرکت کن؛ کلید طلایی را بردار و به دروازه سبز برس.';state={x:1,y:1,key:false,map:['##########','#........#','#.####...#','#....#...#','###..#.###','#....#...#','#.####...#','#........#','#........#','##########']};adventureControls();loop();}
+ if(m==='strategy'){ $('gameTitle').textContent='🏰 فرماندهی قلمرو';$('info').textContent='سکه: ۰';$('hint').textContent='روی خانه‌های خالی کلیک کن تا سرباز بسازی. سربازها به سمت پایگاه دشمن پیشروی می‌کنند؛ منابع هر چند ثانیه زیاد می‌شود.';state={gold:60,units:[],enemy:8,last:0,won:false};strategyControls();loop();}
+}
+function backMenu(){cancelAnimationFrame(raf);$('game').classList.remove('active');$('menu').style.display='grid';mode='';}
+function button(label,fn,cls=''){let b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;$('controls').appendChild(b);return b}
+function footballControls(){
+ let row=document.createElement('div');row.style.cssText='display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%';
+ ['چپ','وسط','راست'].forEach((v,i)=>{let b=document.createElement('button');b.className='secondary';b.textContent=v;b.onclick=()=>state.dir=i;row.appendChild(b)});
+ let range=document.createElement('input');range.type='range';range.min=20;range.max=100;range.value=65;range.style.width='130px';range.oninput=()=>state.power=+range.value;row.append('قدرت ',range);
+ let shoot=document.createElement('button');shoot.textContent='⚽ شوت!';shoot.onclick=kick;row.appendChild(shoot);$('controls').appendChild(row);state.dir=1;
+}
+function footballDraw(){
+ ctx.clearRect(0,0,900,520);let g=ctx.createLinearGradient(0,0,0,520);g.addColorStop(0,'#1c563b');g.addColorStop(1,'#0c382c');ctx.fillStyle=g;ctx.fillRect(0,0,900,520);
+ for(let i=0;i<9;i++){ctx.fillStyle=i%2?'#ffffff08':'#00000008';ctx.fillRect(i*100,0,100,520)}
+ ctx.strokeStyle='#d9ffe0aa';ctx.lineWidth=4;ctx.strokeRect(180,35,540,440);ctx.strokeRect(300,35,300,115);ctx.strokeRect(365,35,170,65);
+ ctx.fillStyle='#e7e7e7';ctx.fillRect(355,30,190,14);ctx.fillRect(355,30,9,65);ctx.fillRect(536,30,9,65);
+ ctx.fillStyle='#ffcb70';ctx.beginPath();ctx.ellipse(450,83,27,34,0,0,7);ctx.fill();ctx.fillStyle='#2c2540';ctx.fillRect(419,110,62,50);
+ ctx.fillStyle='#f6d5bd';ctx.beginPath();ctx.arc(450,87,20,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(450,420,17,0,7);ctx.fill();ctx.strokeStyle='#222';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle='#fff';ctx.font='bold 22px Tahoma';ctx.textAlign='center';ctx.fillText('دروازه‌بان آماده است!',450,220);
+ if(state.ball){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(state.ball.x,state.ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#222';ctx.stroke();}
+ ctx.fillStyle='#fff';ctx.font='18px Tahoma';ctx.fillText('قدرت: '+fa(state.power||65),450,500);
+}
+function kick(){if(state.ball)return;state.shots++;let d=state.dir??1;let keeper=Math.floor(Math.random()*3);let goal=(keeper!==d);let x=[385,450,515][d];state.ball={x:450,y:420,tx:x,ty:55,step:0,goal};state.keeper=keeper;animateKick();}
+function animateKick(){if(!state.ball||mode!=='football')return;let b=state.ball;b.step+=.045;let t=Math.min(1,b.step);b.x=450+(b.tx-450)*t;b.y=420+(b.ty-420)*t;footballDraw();if(t>=1){if(b.goal){state.goals++;setScore(state.goals);addCoins(5);$('info').textContent='گل‌ها: '+fa(state.goals);$('hint').textContent='گــــل! ۵ سکه گرفتی؛ عالی بود!';}else $('hint').textContent='دروازه‌بان گرفت! دوباره تلاش کن.';state.ball=null;return;}raf=requestAnimationFrame(animateKick);}
+function battleControls(){[['▲',0,-1],['◀',-1,0],['▼',0,1],['▶',1,0]].forEach(([s,x,y])=>button(s,()=>{state.x=Math.max(-300,Math.min(300,state.x+x*28));state.y=Math.max(-150,Math.min(150,state.y+y*24));drawBattle();},'secondary'));button('🔫 شلیک',shootTarget);}
+function drawBattle(){
+ ctx.fillStyle='#182a32';ctx.fillRect(0,0,900,520);ctx.fillStyle='#263e42';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(900,0);ctx.lineTo(700,520);ctx.lineTo(200,520);ctx.fill();
+ for(let i=0;i<14;i++){ctx.strokeStyle='#ffffff12';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(450+i*38-260,0);ctx.lineTo(450+i*85-550,520);ctx.stroke();}
+ ctx.fillStyle='#3c5260';for(let i=0;i<8;i++){let x=i*125+((i%2)*30);ctx.fillRect(x,100+(i%3)*35,60,55);ctx.fillStyle='#536b70';ctx.fillRect(x+8,108+(i%3)*35,44,8);ctx.fillStyle='#3c5260';}
+ state.targets.forEach(t=>{if(!t.alive)return;let x=t.x-state.x*.4,y=t.y-state.y*.4;ctx.fillStyle='#ff536f';ctx.beginPath();ctx.arc(x,y,t.r,0,7);ctx.fill();ctx.fillStyle='#ffd5dc';ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();});
+ ctx.fillStyle='#68e5d2';ctx.beginPath();ctx.moveTo(450,450);ctx.lineTo(420,505);ctx.lineTo(480,505);ctx.fill();ctx.fillStyle='#fff';ctx.font='18px Tahoma';ctx.textAlign='center';ctx.fillText('موقعیت تو',450,490);
+}
+function shootTarget(){let alive=state.targets.filter(t=>t.alive);if(!alive.length){state.targets=[];for(let i=0;i<6;i++)state.targets.push({x:Math.random()*760+70,y:Math.random()*330+70,r:20,alive:true});alive=state.targets;}
+ let t=alive.sort((a,b)=>Math.hypot(a.x-state.x*.4-450,a.y-state.y*.4-250)-Math.hypot(b.x-state.x*.4-450,b.y-state.y*.4-250))[0];t.alive=false;setScore(score+1);addCoins(2);$('info').textContent='هدف‌ها: '+fa(score);$('hint').textContent='۲ سکه برای هدف!';drawBattle();}
+function adventureControls(){[['▲',0,-1],['◀',-1,0],['▼',0,1],['▶',1,0]].forEach(([s,x,y])=>button(s,()=>moveAdv(x,y),'secondary'));button('نقشه',drawAdventure,'secondary');}
+function moveAdv(dx,dy){let nx=state.x+dx,ny=state.y+dy;if(state.map[ny]?.[nx]==='#')return;state.x=nx;state.y=ny;if(nx===7&&ny===2){state.key=true;$('info').textContent='کلید پیدا شد!';}if(nx===8&&ny===8&&state.key){$('hint').textContent='تبریک! از دخمه فرار کردی؛ ۳۰ سکه جایزه گرفتی!';setScore(score+100);addCoins(30);}drawAdventure();}
+function drawAdventure(){
+ let w=900,h=520;ctx.fillStyle='#111126';ctx.fillRect(0,0,w,h);let cell=48,ox=210,oy=25;
+ state.map.forEach((row,y)=>[...row].forEach((c,x)=>{ctx.fillStyle=c==='#'?'#51436b':'#1c2936';ctx.fillRect(ox+x*cell,oy+y*cell,cell-2,cell-2);if(c==='#'){ctx.fillStyle='#786394';ctx.fillRect(ox+x*cell+5,oy+y*cell+5,cell-12,7);}}));
+ ctx.fillStyle='#ffd36b';ctx.font='28px Tahoma';ctx.fillText('🔑',ox+7*cell+7,oy+2*cell+34);ctx.fillStyle='#62e8a9';ctx.fillRect(ox+8*cell+8,oy+8*cell+8,30,30);
+ ctx.fillStyle='#8feaff';ctx.beginPath();ctx.arc(ox+state.x*cell+23,oy+state.y*cell+23,14,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='18px Tahoma';ctx.textAlign='center';ctx.fillText(state.key?'کلید دست توست؛ خروجی سبز!':'کلید طلایی را پیدا کن',450,510);ctx.textAlign='start';
+}
+function strategyControls(){button('➕ ساخت سرباز (۲۰ سکه)',()=>{if(state.gold<20)return;$('hint').textContent='سرباز جدید به ارتش پیوست!';state.gold-=20;state.units.push({x:150,y:240+Math.random()*130,hp:3});$('info').textContent='سکه: '+fa(state.gold);});button('🌾 جمع‌آوری منابع',()=>{state.gold+=15;$('info').textContent='سکه: '+fa(state.gold);$('hint').textContent='۱۵ سکه به خزانه اضافه شد.';});button('⚔️ حمله به پایگاه',()=>{if(!state.units.length){$('hint').textContent='اول سرباز بساز!';return;}state.enemy=Math.max(0,state.enemy-state.units.length);state.units.forEach(u=>u.x=Math.min(690,u.x+65));if(state.enemy===0&&!state.won){state.won=true;$('hint').textContent='پیروزی! پایگاه دشمن فتح شد؛ ۴۰ سکه جایزه گرفتی!';setScore(score+150);addCoins(40);}drawStrategy();});}
+function drawStrategy(){
+ ctx.fillStyle='#1b382e';ctx.fillRect(0,0,900,520);for(let y=0;y<520;y+=65)for(let x=0;x<900;x+=75){ctx.strokeStyle='#ffffff10';ctx.strokeRect(x,y,75,65);}
+ ctx.fillStyle='#4ca7a1';ctx.fillRect(65,185,145,150);ctx.fillStyle='#a8f4e7';ctx.font='bold 22px Tahoma';ctx.textAlign='center';ctx.fillText('پایگاه تو',138,270);
+ ctx.fillStyle='#a94d64';ctx.fillRect(690,185,145,150);ctx.fillStyle='#ffe0e8';ctx.fillText('پایگاه دشمن',762,270);
+ state.units.forEach(u=>{ctx.fillStyle='#6be4d0';ctx.beginPath();ctx.arc(u.x,u.y,15,0,7);ctx.fill();ctx.fillStyle='#142a2a';ctx.fillRect(u.x-5,u.y-5,10,10);});
+ ctx.fillStyle='#ff9ab0';for(let i=0;i<state.enemy;i++){ctx.beginPath();ctx.arc(715+(i%4)*25,220+Math.floor(i/4)*30,8,0,7);ctx.fill();}
+ ctx.fillStyle='#fff';ctx.font='18px Tahoma';ctx.fillText('نیروی دشمن: '+fa(state.enemy),450,480);ctx.textAlign='start';
+}
+function loop(ts=0){if(!mode)return;let dt=Math.min(.05,(ts-last)/1000||.016);last=ts;
+ if(mode==='battle'){if(keys.ArrowLeft||keys.a)state.x-=100*dt;if(keys.ArrowRight||keys.d)state.x+=100*dt;if(keys.ArrowUp||keys.w)state.y-=100*dt;if(keys.ArrowDown||keys.s)state.y+=100*dt;drawBattle();}
+ if(mode==='adventure')drawAdventure();
+ if(mode==='strategy'){state.gold+=dt*.7; if(Math.floor(state.gold)!==Math.floor(state._gold||0)){state._gold=state.gold;$('info').textContent='سکه: '+fa(Math.floor(state.gold));}drawStrategy();}
+ raf=requestAnimationFrame(loop);}
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '&&mode==='battle')shootTarget();});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+$('screen').addEventListener('click',e=>{if(mode!=='strategy')return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*520/r.height;if(x>210&&x<680&&state.gold>=20){state.gold-=20;state.units.push({x,y,hp:3});$('info').textContent='سکه: '+fa(Math.floor(state.gold));}});
+</script>
+</body></html>
